@@ -1,8 +1,10 @@
 trigger: none 
 pool: Default
 
-steps: 
-- task: PowerShell@2
+steps:
+- task: NodeTool@0
   inputs:
-    targetType: 'inline'
-    script: 'Write-Host "Hello World"'
+    versionSource: 'spec'
+    versionSpec: '18.x'
+- script: npm install
+- script: npm run lint
