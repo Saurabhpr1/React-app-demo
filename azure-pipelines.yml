@@ -58,7 +58,7 @@ stages:
     - task: CopyFilesOverSSH@0
       inputs:
         sshEndpoint: 'sshvm'
-        sourceFolder: '$(Build.ArtifactStagingDirectory)'
+        sourceFolder: '$(System.DefaultWorkingDirectory)/build'
         contents: '**'
         targetFolder: '/var/www/html'
         readyTimeout: '20000'
