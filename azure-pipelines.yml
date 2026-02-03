@@ -2,35 +2,35 @@ trigger: none
 pool: default
 # Stage: node js install and build artifact
 stages:
-- stage: code_build
-  jobs:
-  - job: npm_install
-    displayName: Node js install
-    steps:
-    - task: NodeTool@0
-      inputs:
-        versionSource: 'spec'
-        versionSpec: '16.x'
-    - task: Npm@1
-      displayName: npm install
-      inputs:
-        command: 'install'
-        workingDir: '$(System.DefaultWorkingDirectory)'
-    - task: Npm@1
-      displayName: npm run build
-      inputs:
-        command: 'custom'
-        workingDir: '$(System.DefaultWorkingDirectory)'
-        customCommand: 'run build'
-  # - job: Publish_job
-  #   dependsOn: npm_install
-  #   displayName: artifact publish job
-  #   steps:
-    - task: PublishBuildArtifacts@1
-      inputs:
-        PathtoPublish: '$(System.DefaultWorkingDirectory)/build'
-        ArtifactName: 'todoapp'
-        publishLocation: 'Container'
+# - stage: code_build
+#   jobs:
+#   - job: npm_install
+#     displayName: Node js install
+#     steps:
+#     - task: NodeTool@0
+#       inputs:
+#         versionSource: 'spec'
+#         versionSpec: '16.x'
+#     - task: Npm@1
+#       displayName: npm install
+#       inputs:
+#         command: 'install'
+#         workingDir: '$(System.DefaultWorkingDirectory)'
+#     - task: Npm@1
+#       displayName: npm run build
+#       inputs:
+#         command: 'custom'
+#         workingDir: '$(System.DefaultWorkingDirectory)'
+#         customCommand: 'run build'
+#   # - job: Publish_job
+#   #   dependsOn: npm_install
+#   #   displayName: artifact publish job
+#   #   steps:
+#     - task: PublishBuildArtifacts@1
+#       inputs:
+#         PathtoPublish: '$(System.DefaultWorkingDirectory)/build'
+#         ArtifactName: 'todoapp'
+#         publishLocation: 'Container'
 
   # Stage: Download artifact which are build on above stage
 - stage: Download_artifact
@@ -41,10 +41,13 @@ stages:
     steps:
     - task: DownloadBuildArtifacts@1
       inputs:
-        buildType: 'current'
+        buildType: 'specific'
+        project: '07f5cfaf-b6eb-4aad-a58d-d9a5d4a2e460'
+        pipeline: '137'
+        buildVersionToDownload: 'latest'
         downloadType: 'single'
         artifactName: 'todoapp'
-        downloadPath: '$(System.DefaultWorkingDirectory)/build'
+        downloadPath: '$(System.DefaultWorkingDirectory)/build/todoapp'
 
   # permission given to /var/www/html on remote vm with ssh service connection
     - task: SSH@0
@@ -60,7 +63,7 @@ stages:
     - task: CopyFilesOverSSH@0
       inputs:
         sshEndpoint: 'sshvm'
-        sourceFolder: '$(System.DefaultWorkingDirectory)/build'
+        sourceFolder: '$(System.DefaultWorkingDirectory)/build/todoapp'
         contents: '**'
         targetFolder: '/var/www/html'
         readyTimeout: '20000'
