@@ -51,7 +51,7 @@ stages:
       inputs:
         sshEndpoint: 'sshvm'
         runOptions: 'commands'
-        commands: 'sudo chmod -R 777 /var/www/html'
+        commands: 'sudo rm -rf /var/www/html/*'
         readyTimeout: '20000'
 
   # copy build artifact into remote vm with nginx install on the path /var/www/html
