@@ -51,7 +51,9 @@ stages:
       inputs:
         sshEndpoint: 'sshvm'
         runOptions: 'commands'
-        commands: 'sudo chmod -R 777  /usr/share/nginx/html'
+        commands: |
+          sudo rm -rf /var/www/html/*
+          sudo chown -R azureuser:azureuser /var/www/html
         readyTimeout: '20000'
 
   # copy build artifact into remote vm with nginx install on the path /var/www/html
@@ -60,5 +62,5 @@ stages:
         sshEndpoint: 'sshvm'
         sourceFolder: '$(System.DefaultWorkingDirectory)/build'
         contents: '**'
-        targetFolder: '/usr/share/nginx/html'
+        targetFolder: '/var/www/html'
         readyTimeout: '20000'
