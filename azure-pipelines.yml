@@ -22,10 +22,10 @@ stages:
         command: 'custom'
         workingDir: '$(System.DefaultWorkingDirectory)'
         customCommand: 'run build'
-  - job: Publish_job
-    dependsOn: npm_install
-    displayName: artifact publish job
-    steps:
+  # - job: Publish_job
+  #   dependsOn: npm_install
+  #   displayName: artifact publish job
+  #   steps:
     - task: PublishBuildArtifacts@1
       inputs:
         PathtoPublish: '$(System.DefaultWorkingDirectory)/build'
@@ -35,7 +35,6 @@ stages:
   # Stage: Download artifact which are build on above stage
 - stage: Download_artifact
   displayName: download artifact stage
-  dependsOn: code_build
   jobs:
   - job: download_build_artifact
     displayName: build artifact download job
