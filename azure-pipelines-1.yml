@@ -15,8 +15,25 @@ stages:
           npm install -g retire
           npm install
           retire --exitwith 0
-# - stage: CodeQualityScan
-#   displayName: Code Quality Scan
-#   jobs:
+- stage: CodeQualityScan
+  displayName: Code Quality Scan
+  jobs:
+  - job: Javascript_linting
+    steps:
+    - task: PowerShell@2
+      continueOnError: true
+      displayName: biome_linting
+      inputs:
+        targetType: 'inline'
+        script: |
+          iwr https://github.com/biomejs/biome/releases/download/2.3.8/biome-win32-x64 -OutFile $(Agent.ToolsDirectory)/biome.exe; $(Agent.ToolsDirectory)/biome.exe lint $(System.DefaultWorkingDirectory)/src/
+    - task: PowerShell@2
+      continueOnError: true
+      inputs:
+        targetType: 'inline'
+        script: |
+          npm install -g stylelint
+          npm install -g stylelint-config-standard
+          stylelint $(System.DefaultWorkingDirectory)/src --config stylelint.config.mjs
   
 
