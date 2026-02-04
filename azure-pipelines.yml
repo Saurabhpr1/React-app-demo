@@ -17,62 +17,57 @@ stages:
         command: 'install'
         workingDir: '$(System.DefaultWorkingDirectory)'
     - task: Npm@1
+      displayName: npm run build
       inputs:
         command: 'custom'
         workingDir: '$(System.DefaultWorkingDirectory)'
-        customCommand: 'run lint'
-    # - task: Npm@1
-    #   displayName: npm run build
-    #   inputs:
-    #     command: 'custom'
-    #     workingDir: '$(System.DefaultWorkingDirectory)'
-    #     customCommand: 'run build'
-#   # - job: Publish_job
-#   #   dependsOn: npm_install
-#   #   displayName: artifact publish job
-#   #   steps:
-#     - task: PublishPipelineArtifact@1
-#       inputs:
-#         targetPath: '$(System.DefaultWorkingDirectory)/build/'
-#         artifact: 'todo-app'
-#         publishLocation: 'pipeline'
+        customCommand: 'run build'
+  - job: Publish_job
+    dependsOn: npm_install
+    displayName: artifact publish job
+    steps:
+    - task: PublishPipelineArtifact@1
+      inputs:
+        targetPath: '$(System.DefaultWorkingDirectory)/build/'
+        artifact: 'todo-app'
+        publishLocation: 'pipeline'
 
-#   # Stage: Download artifact which are build on above stage
-# - stage: Download_artifact
-#   displayName: download artifact stage
-#   jobs:
-#   - job: download_build_artifact
-#     displayName: build artifact download job
-#     steps:
-#     - task: DownloadBuildArtifacts@1
-#       inputs:
-#         buildType: 'current'
-#         downloadType: 'single'
-#         artifactName: 'todo-app'
-#         downloadPath: '$(System.DefaultWorkingDirectory)/build_artifact'
+  # Stage: Download artifact which are build on above stage
+- stage: Download_artifact
+  displayName: download artifact stage
+  jobs:
+  - job: download_build_artifact
+    displayName: build artifact download job
+    steps:
+    - task: DownloadBuildArtifacts@1
+      inputs:
+        buildType: 'current'
+        downloadType: 'single'
+        artifactName: 'todo-app'
+        downloadPath: '$(System.DefaultWorkingDirectory)/build_artifact'
 
-#   # permission given to /var/www/html on remote vm with ssh service connection
-#     # - task: SSH@0
-#     #   inputs:
-#     #     sshEndpoint: 'sshvm'
-#     #     runOptions: 'commands'
-#     #     commands: |
-#     #       sudo rm -rf /var/www/html/*
-#     #       sudo chown -R azureuser:azureuser /var/www/html
-#     #     readyTimeout: '20000'
+    # permission given to /var/www/html on remote vm with ssh service connection
+      # - task: SSH@0
+      #   inputs:
+      #     sshEndpoint: 'sshvm'
+      #     runOptions: 'commands'
+      #     commands: |
+      #       sudo rm -rf /var/www/html/*
+      #       sudo chown -R azureuser:azureuser /var/www/html
+      #     readyTimeout: '20000'
 
-#   # copy build artifact into remote vm with nginx install on the path /var/www/html
-#     - task: CopyFilesOverSSH@0
-#       inputs:
-#         sshEndpoint: 'sshvm'
-#         sourceFolder: '$(System.DefaultWorkingDirectory)/build_artifact'
-#         contents: '**'
-#         targetFolder: '/home/azureuser'
-#         cleanTargetFolder: true
-#         readyTimeout: '20000'
-#     - task: SSH@0
-#       inputs:
-#         sshEndpoint: 'sshvm'
-#         runOptions: 'commands'
-#         commands: 'sudo cp -r /home/azureuser/* /var/www/html'
-#         readyTimeout: '20000'
+  # copy build artifact into remote vm with nginx install on the path /var/www/html
+    - task: CopyFilesOverSSH@0
+      inputs:
+        sshEndpoint: 'sshvm'
+        sourceFolder: '$(System.DefaultWorkingDirectory)/build_artifact'
+        contents: '**'
+        targetFolder: '/home/azureuser'
+        cleanTargetFolder: true
+        readyTimeout: '20000'
+    - task: SSH@0
+      inputs:
+        sshEndpoint: 'sshvm'
+        runOptions: 'commands'
+        commands: 'sudo cp -r /home/azureuser/* /var/www/html'
+        readyTimeout: '20000'
