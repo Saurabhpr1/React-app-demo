@@ -1,0 +1,22 @@
+trigger: none
+pool: default
+
+stages:
+- stage: SoftwareCompositionAnalysis
+  displayName: Software Composition Analysis
+  jobs:
+  - job: DependencyVulnerabilyScan
+    displayName: Retire.js setup
+    steps:
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: |
+          npm install -g retire
+          npm install
+          retire --exitwith 0
+# - stage: CodeQualityScan
+#   displayName: Code Quality Scan
+#   jobs:
+  
+
