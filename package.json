@@ -29,6 +29,9 @@
       "react-app/jest"
     ]
   },
+  "scripts": {
+  "lint": "eslint ."
+  },
   "browserslist": {
     "production": [
       ">0.2%",
