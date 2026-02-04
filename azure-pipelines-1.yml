@@ -12,8 +12,8 @@ stages:
       inputs:
         targetType: 'inline'
         script: |
-          npm install -g retire
           npm install
+          npm install -g retire
           retire --exitwith 0
 # - stage: CodeQualityScan
 #   displayName: Code Quality Scan
