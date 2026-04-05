@@ -1,21 +1,44 @@
 trigger: none
 pool: Default
 steps:
-- task: NodeTool@0
+# - task: NodeTool@0
+#   inputs:
+#     versionSource: 'spec'
+#     versionSpec: '16.x'
+# - task: Npm@1
+#   inputs:
+#     command: 'install'
+#     workingDir: '$(System.DefaultWorkingDirectory)'
+# - task: Npm@1
+#   inputs:
+#     command: 'custom'
+#     workingDir: '$(System.DefaultWorkingDirectory)'
+#     customCommand: 'run build'
+# - task: PublishPipelineArtifact@1
+#   inputs:
+#     targetPath: '$(System.DefaultWorkingDirectory)/build/'
+#     artifact: 'shivam'
+#     publishLocation: 'pipeline'
+- task: DownloadBuildArtifacts@1
   inputs:
-    versionSource: 'spec'
-    versionSpec: '16.x'
-- task: Npm@1
+    buildType: 'specific'
+    project: '07f5cfaf-b6eb-4aad-a58d-d9a5d4a2e460'
+    pipeline: '148'
+    buildVersionToDownload: 'latest'
+    downloadType: 'single'
+    artifactName: 'shivam'
+    downloadPath: '$(System.DefaultWorkingDirectory)/build_artifact'
+- task: CopyFilesOverSSH@0
   inputs:
-    command: 'install'
-    workingDir: '$(System.DefaultWorkingDirectory)'
-- task: Npm@1
+    sshEndpoint: 'sshvm'
+    sourceFolder: '$(System.DefaultWorkingDirectory)/build_artifact'
+    contents: '**'
+    targetFolder: '/home/azurerm'
+    cleanTargetFolder: true
+    readyTimeout: '30000'
+- task: SSH@0
   inputs:
-    command: 'custom'
-    workingDir: '$(System.DefaultWorkingDirectory)'
-    customCommand: 'run build'
-- task: PublishPipelineArtifact@1
-  inputs:
-    targetPath: '$(System.DefaultWorkingDirectory)/build/'
-    artifact: 'shivam'
-    publishLocation: 'pipeline'
+    sshEndpoint: 'sshvm'
+    runOptions: 'commands'
+    commands: 'sudo cp -r /home/azurerm/* /var/www/html'
+    readyTimeout: '30000'
