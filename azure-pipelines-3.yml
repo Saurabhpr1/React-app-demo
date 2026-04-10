@@ -19,3 +19,13 @@ stages:
               hostname
               whoami
             displayName: "Run basic commands on VM"
+          - script: |
+              echo "Disk Info:"
+              df -h
+
+              echo "Memory Info:"
+              free -m
+
+              echo "OS Info:"
+              uname -a
+            displayName: "System Info Check"
