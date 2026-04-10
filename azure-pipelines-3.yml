@@ -1,0 +1,21 @@
+trigger: none
+
+pool: Default
+
+stages:
+- stage: Test_VM_Environment
+  jobs:
+  - deployment: DeployToVM
+    displayName: "Check VM Environment"
+    environment: 
+      name: pipeline-dev   # yaha apna environment name daalo
+      resourceType: VirtualMachine
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - script: |
+              echo "Connected to VM successfully 🚀"
+              hostname
+              whoami
+            displayName: "Run basic commands on VM"
