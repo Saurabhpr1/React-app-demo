@@ -51,6 +51,7 @@ stages:
     #     targetFolder: '/home/demovm'
     #     readyTimeout: '20000'
   - deployment: deploytovm
+    dependsOn: download_build_artifact
     environment:
       name: pipeline-dev
       resourceType: VirtualMachine
