@@ -1,4 +1,7 @@
-trigger: none
+trigger: 
+ branches:
+    include:
+      - main
 pool: default
 # Stage: node js install and build artifact
 stages:
