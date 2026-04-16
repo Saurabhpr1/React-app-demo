@@ -30,25 +30,8 @@ stages:
         targetPath: '$(System.DefaultWorkingDirectory)/build/'
         artifact: 'todoui'
         publishLocation: 'pipeline'
-
-  # Stage: Download artifact which are build on above stage
-  # - job: download_build_artifact
-  #   dependsOn: Publish_job
-  #   displayName: build artifact download job
-  #   steps:
-  #   - task: DownloadBuildArtifacts@1
-  #     inputs:
-  #       buildType: 'current'
-  #       downloadType: 'single'
-  #       artifactName: 'todoui'
-  #       downloadPath: '$(System.DefaultWorkingDirectory)/build_artifact'
-    # - task: CopyFilesOverSSH@0
-    #   inputs:
-    #     sshEndpoint: 'demossh'
-    #     sourceFolder: '$(System.DefaultWorkingDirectory)/build_artifact'
-    #     contents: '**'
-    #     targetFolder: '/home/demovm'
-    #     readyTimeout: '20000'
+        
+# Stage 2 : Deploy
 - stage: deploytoenvironment
   dependsOn: code_build
   jobs:
